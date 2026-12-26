@@ -14,6 +14,9 @@ def public_name(name):
     if not name or p.is_absolute() or ".." in p.parts or str(p) != name or "\\" in name or ":" in name:
         return False
     return (name in {"index.html", ".nojekyll", "data/manifest.json", "data/status.json"}
+            or name in {"sitemap.xml", "feed.xml", "topics/index.html", "reports/index.html"}
+            or re.fullmatch(r"(?:topics/[a-z0-9]+(?:-[a-z0-9]+)*|reports/[0-9]{4}-[0-9]{2}-[0-9]{2})"
+                            r"/(?:index[.]html|card[.]png)", name) is not None
             or name.startswith("assets/") and p.suffix in {".js", ".css", ".svg", ".png", ".jpg", ".webp", ".ico", ".woff", ".woff2"}
             or re.fullmatch(r"data/builds/[a-f0-9]{16}/.+\.json(?:\.gz)?", name) is not None)
 
